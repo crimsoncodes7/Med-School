@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSS Anatomy Survival Kit — Upper & Lower Limb</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#1a212b; --panel2:#222c38; --line:#2c3947;
+    --text:#e8edf2; --muted:#93a1b0; --accent:#ffd166; --good:#06d6a0; --bad:#ef476f;
+    /* Nerve color system (used as left-borders + chips) */
+    --n-radial:#ef476f; --n-median:#06d6a0; --n-ulnar:#f4a261;
+    --n-musc:#b388ff; --n-axillary:#4dabf7; --n-suprascap:#2ec4b6;
+    --n-longthoracic:#ff70a6; --n-dorsalscap:#ff924c; --n-subscap:#9b8cff;
+    --n-pectoral:#48cae4; --n-accessory:#c0a3ff; --n-thoracodorsal:#786bff;
+    --n-femoral:#4dabf7; --n-obturator:#b388ff; --n-sciatic:#ef476f;
+    --n-tibial:#ff924c; --n-cperoneal:#ff70a6; --n-dperoneal:#ffd166;
+    --n-speroneal:#f4a261; --n-supglut:#2ec4b6; --n-infglut:#06d6a0;
+    --n-plantar:#48cae4; --n-other:#93a1b0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5; font-size:16px; padding-bottom:90px;
+  }
+  header{
+    background:linear-gradient(135deg,#13202e,#1a2a3a); padding:18px 16px 14px;
+    border-bottom:1px solid var(--line); position:relative;
+  }
+  header h1{margin:0;font-size:1.35rem;letter-spacing:.3px}
+  header h1 .em{color:var(--accent)}
+  header p{margin:6px 0 0;color:var(--muted);font-size:.88rem}
+  .pep{
+    margin:10px 0 0; background:rgba(6,214,160,.1); border:1px solid rgba(6,214,160,.35);
+    color:#bdf5e6; padding:8px 12px; border-radius:10px; font-size:.85rem;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50; background:rgba(15,20,25,.97);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    display:flex; gap:6px; overflow-x:auto; padding:8px 10px; scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav button{
+    flex:0 0 auto; background:var(--panel); color:var(--muted); border:1px solid var(--line);
+    padding:8px 13px; border-radius:20px; font-size:.85rem; font-weight:600; cursor:pointer;
+    white-space:nowrap; transition:.15s;
+  }
+  nav button.active{background:var(--accent); color:#1a1208; border-color:var(--accent)}
+
+  main{max-width:920px; margin:0 auto; padding:16px 14px}
+  .view{display:none; animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h2.section{font-size:1.15rem;margin:6px 0 4px;border-left:4px solid var(--accent);padding-left:10px}
+  .lead{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+
+  /* Accordion compartments */
+  .accordion{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:var(--panel)}
+  .acc-head{
+    display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 14px;
+    font-weight:700;font-size:.97rem;user-select:none;
+  }
+  .acc-head:hover{background:var(--panel2)}
+  .acc-head .chev{margin-left:auto;color:var(--muted);transition:.2s}
+  .acc-head.open .chev{transform:rotate(90deg)}
+  .acc-head .nervetag{
+    font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px;color:#0d0d0d;
+  }
+  .acc-body{display:none;padding:6px 10px 12px}
+  .acc-body.open{display:block}
+
+  /* Muscle / reveal cards */
+  .card{
+    background:var(--panel2);border:1px solid var(--line);border-left-width:5px;
+    border-radius:10px;padding:11px 13px;margin:8px 0;cursor:pointer;transition:.15s;
+  }
+  .card:hover{border-color:#3a4b5c}
+  .card .name{font-weight:700;font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .hint{color:var(--muted);font-size:.78rem;margin-top:3px}
+  .card .reveal{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .card.open .reveal{display:block}
+  .card.open .hint{display:none}
+  .row{display:flex;gap:8px;margin:5px 0;font-size:.9rem;align-items:flex-start}
+  .row .lbl{flex:0 0 64px;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
+  .row .val{flex:1}
+  .chip{
+    display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:12px;
+    color:#0c0c0c;
+  }
+  .hook{
+    background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);border-radius:8px;
+    padding:8px 10px;margin-top:8px;font-size:.85rem;color:#ffe9b0;
+  }
+  .hook b{color:var(--accent)}
+
+  /* Mnemonic / info boxes */
+  .mnem{
+    background:linear-gradient(135deg,#1d2a1f,#1a2530);border:1px solid #2f4a3a;border-radius:12px;
+    padding:14px;margin:12px 0;
+  }
+  .mnem h3{margin:0 0 6px;color:var(--good);font-size:1rem}
+  .mnem .key{font-size:1.05rem;font-weight:800;color:var(--accent);letter-spacing:.4px;margin:4px 0 8px}
+  .mnem table{width:100%;border-collapse:collapse;font-size:.86rem}
+  .mnem td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+  .mnem td:first-child{color:var(--accent);font-weight:800;width:30px;text-align:center}
+
+  .clinbox{
+    background:linear-gradient(135deg,#2a1a22,#221a26);border:1px solid #4a2f3a;border-radius:12px;
+    padding:13px 14px;margin:10px 0;cursor:pointer;
+  }
+  .clinbox .q{font-weight:700;display:flex;gap:8px;align-items:center}
+  .clinbox .q .icon{font-size:1.1rem}
+  .clinbox .a{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed #4a2f3a;font-size:.9rem}
+  .clinbox.open .a{display:block}
+  .clinbox .tap{color:var(--muted);font-size:.76rem;margin-top:5px}
+  .clinbox.open .tap{display:none}
+  .deformity{color:var(--bad);font-weight:800}
+
+  /* Legend */
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .legend .chip{cursor:default}
+
+  /* Quiz */
+  .quiz-wrap{text-align:center;max-width:560px;margin:0 auto}
+  .qcard{
+    background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:26px 18px;
+    min-height:200px;display:flex;flex-direction:column;justify-content:center;margin:14px 0;
+  }
+  .qcard .qmuscle{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+  .qcard .qcompart{color:var(--muted);font-size:.85rem}
+  .qcard .qans{margin-top:14px;text-align:left;display:none}
+  .qcard.show .qans{display:block}
+  .qbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    border:none;border-radius:24px;padding:12px 22px;font-size:.95rem;font-weight:700;cursor:pointer;
+    background:var(--panel);color:var(--text);border:1px solid var(--line);transition:.15s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#1a1208;border-color:var(--accent)}
+  .btn.good{background:var(--good);color:#06231a}
+  .btn.bad{background:var(--bad);color:#2a0712}
+  .score{font-size:.9rem;color:var(--muted);margin-top:12px}
+  .qfilter{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+  .qfilter button{font-size:.8rem;padding:7px 13px;border-radius:18px;background:var(--panel);color:var(--muted);border:1px solid var(--line);cursor:pointer}
+  .qfilter button.active{background:var(--accent);color:#1a1208;border-color:var(--accent)}
+
+  .tip{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
+  .footer{color:var(--muted);font-size:.78rem;text-align:center;margin:30px 0 10px}
+  .expand-all{font-size:.78rem;color:var(--accent);background:none;border:none;cursor:pointer;margin-bottom:8px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🦴 MSS Anatomy <span class="em">Survival Kit</span></h1>
+  <p>Upper &amp; Lower Limb — Muscles · Nerves · Clinical Signs · Mnemonics</p>
+  <div class="pep">🎯 You're aiming to <b>pass</b> — and you will. Tap any card to test your recall <em>before</em> revealing the answer. That active struggle is exactly how this sticks. No origins, no insertions, just what the exam wants.</div>
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+  <!-- HOME -->
+  <section class="view active" id="v-home">
+    <h2 class="section">Start here — how to beat this</h2>
+    <p class="lead">This whole app is built around one idea: <b>recall beats re-reading</b>. Look at a muscle name, try to say the nerve + action out loud, <em>then</em> tap to check.</p>
+
+    <div class="mnem">
+      <h3>The 3 things the exam asks for every muscle</h3>
+      <table>
+        <tr><td>1</td><td><b>Name</b> — given to you or pointed at</td></tr>
+        <tr><td>2</td><td><b>Nerve supply</b> — colour-coded everywhere in this app</td></tr>
+        <tr><td>3</td><td><b>Action</b> — what it does at which joint</td></tr>
+      </table>
+      <p style="margin:8px 0 0;font-size:.84rem;color:var(--muted)">Master the <b>nerve → compartment</b> link and you get most muscles for free, because a whole compartment usually shares one nerve.</p>
+    </div>
+
+    <div class="mnem" style="background:linear-gradient(135deg,#2a2118,#1a2530);border-color:#4a3a2f">
+      <h3 style="color:var(--accent)">⭐ The golden shortcut: one nerve = one compartment</h3>
+      <table>
+        <tr><td>🦾</td><td><b>Arm front</b> → Musculocutaneous &nbsp; | &nbsp; <b>Arm back</b> → Radial</td></tr>
+        <tr><td>🤚</td><td><b>Forearm front (flexors)</b> → Median (except FCU + ½ FDP = Ulnar)</td></tr>
+        <tr><td>✋</td><td><b>Forearm back (extensors)</b> → Radial / PIN</td></tr>
+        <tr><td>🖐️</td><td><b>Hand</b> → mostly Ulnar (except thenar + lateral 2 lumbricals = Median)</td></tr>
+        <tr><td>🦵</td><td><b>Thigh front</b> → Femoral &nbsp; | &nbsp; <b>Thigh medial</b> → Obturator &nbsp; | &nbsp; <b>Thigh back</b> → Sciatic</td></tr>
+        <tr><td>🦶</td><td><b>Leg front</b> → Deep peroneal &nbsp; | &nbsp; <b>Leg lateral</b> → Superficial peroneal &nbsp; | &nbsp; <b>Leg back</b> → Tibial</td></tr>
+      </table>
+    </div>
+
+    <p class="lead">Tabs up top: <b>Mnemonics</b> for the cheat-codes, <b>Clinical Signs</b> for the deformities examiners love (wrist drop, ape hand, winging…), and <b>Quiz</b> when you want to drill yourself. Let's go. 💪</p>
+  </section>
+
+  <!-- MNEMONICS -->
+  <section class="view" id="v-mnem">
+    <h2 class="section">🧠 Cheat-codes (Mnemonics)</h2>
+    <p class="lead">These do the heavy lifting. Memorise these first — they unlock whole groups.</p>
+    <div id="mnemList"></div>
+  </section>
+
+  <!-- CLINICAL -->
+  <section class="view" id="v-clinical">
+    <h2 class="section">🚑 Clinical Signs &amp; Nerve Injuries</h2>
+    <p class="lead">High-yield and examiner-favourite. Read the sign, guess the nerve + why, then tap to reveal.</p>
+    <button class="expand-all" data-target="clinList">⊕ Reveal / hide all</button>
+    <div id="clinList"></div>
+  </section>
+
+  <!-- UPPER MUSCLES -->
+  <section class="view" id="v-um">
+    <h2 class="section">🦾 Upper Limb — Muscles</h2>
+    <p class="lead">Grouped by compartment &amp; nerve. Tap a muscle to reveal its nerve + action + a memory hook.</p>
+    <div class="legend" id="legend-upper"></div>
+    <div id="umList"></div>
+  </section>
+
+  <!-- UPPER NERVES -->
+  <section class="view" id="v-un">
+    <h2 class="section">⚡ Upper Limb — Nerves</h2>
+    <p class="lead">Course · what it supplies · branches · what happens when it's cut. Tap to reveal.</p>
+    <div id="unList"></div>
+  </section>
+
+  <!-- LOWER MUSCLES -->
+  <section class="view" id="v-lm">
+    <h2 class="section">🦵 Lower Limb — Muscles</h2>
+    <p class="lead">Grouped by compartment &amp; nerve. Tap a muscle to test yourself.</p>
+    <div class="legend" id="legend-lower"></div>
+    <div id="lmList"></div>
+  </section>
+
+  <!-- LOWER NERVES -->
+  <section class="view" id="v-ln">
+    <h2 class="section">⚡ Lower Limb — Nerves</h2>
+    <p class="lead">Course · supply · branches · injury. Tap to reveal.</p>
+    <div id="lnList"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="v-quiz">
+    <h2 class="section">🎯 Quiz yourself</h2>
+    <p class="lead">A muscle appears — say the <b>nerve + action</b> out loud, then flip. Mark honestly: only "Got it" if you truly nailed it.</p>
+    <div class="quiz-wrap">
+      <div class="qfilter" id="qfilter">
+        <button data-set="all" class="active">All</button>
+        <button data-set="upper">Upper limb</button>
+        <button data-set="lower">Lower limb</button>
+      </div>
+      <div class="qcard" id="qcard">
+        <div class="qmuscle" id="qMuscle">Tap Start</div>
+        <div class="qcompart" id="qCompart"></div>
+        <div class="qans" id="qAns"></div>
+      </div>
+      <div class="qbtns" id="qBtns">
+        <button class="btn primary" id="qStart">Start ▶</button>
+      </div>
+      <div class="score" id="qScore"></div>
+      <div class="tip">Tip: speak the answer before flipping — recall under pressure = real memory.</div>
+    </div>
+  </section>
+
+  <div class="footer">Built from your MSS module handouts (Dr. M.E. summaries + Dr. Hossam Selim MCQs).<br>Origins &amp; insertions deliberately excluded — not on your exam. You've got this. 🌟</div>
+</main>
+
+<script>
+/* =========================================================================
+   NERVE COLOUR MAP  (key -> css var + display label)
+   ========================================================================= */
+const NERVE = {
+  radial:{c:'var(--n-radial)',l:'Radial N'},
+  median:{c:'var(--n-median)',l:'Median N'},
+  ulnar:{c:'var(--n-ulnar)',l:'Ulnar N'},
+  musc:{c:'var(--n-musc)',l:'Musculocutaneous N'},
+  axillary:{c:'var(--n-axillary)',l:'Axillary N'},
+  suprascap:{c:'var(--n-suprascap)',l:'Suprascapular N'},
+  longthoracic:{c:'var(--n-longthoracic)',l:'Long thoracic N'},
+  dorsalscap:{c:'var(--n-dorsalscap)',l:'Dorsal scapular N'},
+  subscap:{c:'var(--n-subscap)',l:'Subscapular N'},
+  thoracodorsal:{c:'var(--n-thoracodorsal)',l:'Thoracodorsal N'},
+  pectoral:{c:'var(--n-pectoral)',l:'Pectoral N'},
+  accessory:{c:'var(--n-accessory)',l:'Spinal accessory N'},
+  pin:{c:'var(--n-radial)',l:'Posterior interosseous N (Radial)'},
+  ain:{c:'var(--n-median)',l:'Anterior interosseous N (Median)'},
+  /* lower */
+  femoral:{c:'var(--n-femoral)',l:'Femoral N'},
+  obturator:{c:'var(--n-obturator)',l:'Obturator N'},
+  sciatic:{c:'var(--n-sciatic)',l:'Sciatic N (tibial part)'},
+  tibial:{c:'var(--n-tibial)',l:'Tibial N'},
+  cperoneal:{c:'var(--n-cperoneal)',l:'Common peroneal N'},
+  dperoneal:{c:'var(--n-dperoneal)',l:'Deep peroneal N'},
+  speroneal:{c:'var(--n-speroneal)',l:'Superficial peroneal N'},
+  supglut:{c:'var(--n-supglut)',l:'Superior gluteal N'},
+  infglut:{c:'var(--n-infglut)',l:'Inferior gluteal N'},
+  plantar:{c:'var(--n-plantar)',l:'Plantar N (med/lat)'},
+  lumbar:{c:'var(--n-other)',l:'Lumbar plexus (L1–3)'},
+  sacral:{c:'var(--n-other)',l:'Sacral plexus'},
+  other:{c:'var(--n-other)',l:'See details'}
+};
+function chip(nk){const n=NERVE[nk]||NERVE.other;return `<span class="chip" style="background:${n.c}">${n.l}</span>`;}
+
+/* =========================================================================
+   UPPER LIMB MUSCLES  — grouped by compartment
+   ========================================================================= */
+const UPPER = [
+  {comp:'Shoulder / Scapular region', nerveTag:'Mixed', muscles:[
+    {m:'Deltoid', n:'axillary', a:'Anterior fibres: flex + medially rotate arm · Posterior: extend + laterally rotate · Middle: ABDUCT arm 15–90°', h:'The shoulder "shawl". Axillary nerve hugs the surgical neck — break it and the shawl goes flat (flat shoulder).'},
+    {m:'Supraspinatus', n:'suprascap', a:'INITIATES abduction 0–15° (hands it over to deltoid)', h:'The "starter motor". It gets the arm moving the first 15°, then deltoid takes the wheel.'},
+    {m:'Infraspinatus', n:'suprascap', a:'Lateral rotation of arm', h:'Sits BELOW the spine of scapula → reaches around to rotate OUT.'},
+    {m:'Teres minor', n:'axillary', a:'Lateral rotation of arm', h:'The little brother of infraspinatus — same job (lateral rotation), but axillary nerve.'},
+    {m:'Subscapularis', n:'subscap', a:'Medial rotation of arm; steadies humeral head', h:'Hidden on the FRONT of the scapula → rotates IN. Upper + lower subscapular nerves (double supply!).'},
+    {m:'Teres major', n:'subscap', a:'Extension, adduction, medial rotation of arm', h:'"Lat\'s little helper" — does what latissimus does. Lower subscapular N.'}
+  ]},
+  {comp:'Pectoral region', nerveTag:'Pectoral', muscles:[
+    {m:'Pectoralis major', n:'pectoral', a:'Adduct + medially rotate arm · clavicular head flexes arm · accessory respiration · climbing', h:'Double-nerved (medial + lateral pectoral). The "hugging / climbing" muscle.'},
+    {m:'Pectoralis minor', n:'pectoral', a:'Protraction + depression of scapula · accessory respiration', h:'Small triangle pulling the scapula DOWN & FORWARD (medial pectoral N).'},
+    {m:'Subclavius', n:'other', a:'Steadies clavicle; protects vessels/nerves from a broken clavicle', h:'Nerve to subclavius (C5,6). A bodyguard between clavicle and the great vessels.'},
+    {m:'Serratus anterior', n:'longthoracic', a:'Protracts scapula (the boxer\'s punch) · upward rotation to raise arm above head · fixes scapula to chest wall', h:'⭐ Long thoracic N. Cut it (breast surgery) and the scapula sticks out = WINGING. "C5,6,7 raise your arms to heaven."'}
+  ]},
+  {comp:'Back (superficial)', nerveTag:'Mixed', muscles:[
+    {m:'Trapezius', n:'accessory', a:'Upper: elevate scapula/shoulder · Middle: retract · Lower: depress', h:'Double supply: spinal accessory (motor) + C3,4 (proprioceptive). The "shrug" muscle.'},
+    {m:'Latissimus dorsi', n:'thoracodorsal', a:'Extension, adduction, medial rotation of arm · climbing · violent expiration (cough)', h:'Thoracodorsal N ("C6,7,8 — lat dorsi"). The "handcuff / scratch-your-back-pocket" muscle.'},
+    {m:'Levator scapulae', n:'dorsalscap', a:'Elevation + retraction of scapula; downward rotation', h:'Name = its job: LEVATES (lifts) scapula. Dorsal scapular N + C3,4.'},
+    {m:'Rhomboid minor & major', n:'dorsalscap', a:'Retract scapula (pull shoulder blades together); downward rotation', h:'Rhomboid = diamond. They squeeze the blades toward the spine. Dorsal scapular N (C5).'}
+  ]},
+  {comp:'Arm — Anterior (flexor)', nerveTag:'Musculocutaneous', muscles:[
+    {m:'Biceps brachii', n:'musc', a:'Powerful FLEXOR + SUPINATOR of forearm at elbow', h:'"Cork-screw": flexes elbow AND turns palm up (supinates) — like pulling a cork then having a drink.'},
+    {m:'Brachialis', n:'musc', a:'MAIN flexor of the elbow (all positions)', h:'The true workhorse flexor under biceps. Double supply: musculocutaneous + a sliver from radial (lat ½).'},
+    {m:'Coracobrachialis', n:'musc', a:'Weak flexor + adductor of arm at shoulder', h:'Musculocutaneous nerve PIERCES it — the nerve "drills through" coracobrachialis on its way down.'}
+  ]},
+  {comp:'Arm — Posterior (extensor)', nerveTag:'Radial', muscles:[
+    {m:'Triceps brachii', n:'radial', a:'Extends forearm at elbow (all heads) · long head extends + adducts arm', h:'3 heads, 1 job: straighten the elbow. Radial nerve runs in the spiral groove behind it.'}
+  ]},
+  {comp:'Forearm — Anterior (flexors)', nerveTag:'Median (mostly)', muscles:[
+    {m:'Pronator teres', n:'median', a:'Pronation of forearm', h:'Median nerve dives BETWEEN its two heads to enter the forearm.'},
+    {m:'Flexor carpi radialis', n:'median', a:'Flex + ABDUCT wrist', h:'Radial side flexor → flexes & pulls hand to thumb-side.'},
+    {m:'Palmaris longus', n:'median', a:'Flex wrist (tenses palmar aponeurosis)', h:'The skippable one (absent in ~15% of people). Median N.'},
+    {m:'Flexor carpi ulnaris', n:'ulnar', a:'Flex + ADDUCT wrist', h:'⚠️ The ONLY anterior forearm flexor NOT median — it\'s ULNAR. Ulnar side → flexes to pinky-side.'},
+    {m:'Flexor digitorum superficialis', n:'median', a:'Flex MCP + PIP joints of medial 4 fingers', h:'Superficial = stops at the MIDDLE (PIP) joints. Median N.'},
+    {m:'Flexor digitorum profundus', n:'median', a:'Flex ALL joints (incl. DIP) of medial 4 fingers', h:'⚠️ SPLIT supply: lateral ½ = AIN (median), medial ½ = ULNAR. Profundus = "deep, reaches the tip".'},
+    {m:'Flexor pollicis longus', n:'median', a:'Flex all joints of the thumb', h:'Via AIN (anterior interosseous, branch of median). "Pollicis" = thumb.'},
+    {m:'Pronator quadratus', n:'median', a:'Pronation (deep, at the wrist)', h:'Square muscle deep at the wrist. AIN (median).'}
+  ]},
+  {comp:'Forearm — Posterior (extensors)', nerveTag:'Radial / PIN', muscles:[
+    {m:'Brachioradialis', n:'radial', a:'Flex elbow in mid-prone; brings forearm to mid-prone', h:'⚠️ A "flexor" living in the extensor compartment — radial nerve PROPER (not PIN). The "hitchhiker / hammering" muscle.'},
+    {m:'Extensor carpi radialis longus', n:'radial', a:'Extend + abduct wrist', h:'ECRL = radial nerve PROPER (one of the 3 radial-proper extensors).'},
+    {m:'Extensor carpi radialis brevis', n:'pin', a:'Extend + abduct wrist', h:'ECRB = PIN. (Subtle: longus=radial proper, brevis=PIN.)'},
+    {m:'Extensor digitorum', n:'pin', a:'Extend all joints of medial 4 fingers', h:'The finger-spreader on the back of the hand. PIN.'},
+    {m:'Extensor digiti minimi', n:'pin', a:'Extend little finger', h:'The "rock-on 🤘 / pinky-up tea" muscle. PIN.'},
+    {m:'Extensor carpi ulnaris', n:'pin', a:'Extend + ADDUCT wrist', h:'Ulnar-side extensor. PIN.'},
+    {m:'Anconeus', n:'radial', a:'Assists extension of the elbow', h:'Tiny triceps helper at the elbow. Radial proper.'},
+    {m:'Supinator', n:'pin', a:'Supination of forearm', h:'PIN pierces it. Supinates WITHOUT needing elbow flexion (unlike biceps).'},
+    {m:'Abductor pollicis longus', n:'pin', a:'Abduct the thumb', h:'Deep group. Forms the lateral wall of the anatomical snuffbox. PIN.'},
+    {m:'Extensor pollicis brevis', n:'pin', a:'Extend thumb (proximal)', h:'Snuffbox lateral wall partner of APL. PIN.'},
+    {m:'Extensor pollicis longus', n:'pin', a:'Extend thumb (distal)', h:'Medial wall of snuffbox; hooks around Lister\'s tubercle. PIN.'},
+    {m:'Extensor indicis', n:'pin', a:'Extend index finger', h:'The "pointing 👉" muscle. PIN.'}
+  ]},
+  {comp:'Hand', nerveTag:'Ulnar (mostly)', muscles:[
+    {m:'Thenar muscles (APB, FPB, opponens pollicis)', n:'median', a:'Move the thumb (abduct, flex, oppose)', h:'⭐ Thenar = MEDIAN. Lose median (carpal tunnel) → thenar wastes → APE HAND.'},
+    {m:'Lateral 2 lumbricals', n:'median', a:'Flex MCP + extend IP (writing position) of index & middle', h:'Lateral 2 = median; medial 2 = ulnar. "Lumbricals: flex the knuckles, straighten the fingers."'},
+    {m:'Medial 2 lumbricals', n:'ulnar', a:'Flex MCP + extend IP of ring & little', h:'Ulnar. Their loss → the claw deformity is worst on the ring & little.'},
+    {m:'Hypothenar (ADM, FDM, opponens DM)', n:'ulnar', a:'Move the little finger', h:'Hypothenar = ULNAR. Wastes in ulnar nerve injury.'},
+    {m:'Adductor pollicis', n:'ulnar', a:'Adducts the thumb', h:'Ulnar (deep branch). Its loss = thumb can\'t adduct → Froment\'s sign.'},
+    {m:'Dorsal interossei (4)', n:'ulnar', a:'ABDUCT fingers from midline', h:'⭐ DAB = Dorsals ABduct. Ulnar deep branch.'},
+    {m:'Palmar interossei (3)', n:'ulnar', a:'ADDUCT fingers toward midline', h:'⭐ PAD = Palmars ADduct. Ulnar deep branch.'}
+  ]}
+];
+
+/* =========================================================================
+   LOWER LIMB MUSCLES
+   ========================================================================= */
+const LOWER = [
+  {comp:'Thigh — Anterior', nerveTag:'Femoral', muscles:[
+    {m:'Rectus femoris', n:'femoral', a:'Extends knee + assists hip flexion (crosses both joints)', h:'The only quad that crosses the hip too → kicks AND lifts the thigh.'},
+    {m:'Vastus medialis / lateralis / intermedius', n:'femoral', a:'Extend the knee', h:'The 3 vasti + rectus = quadriceps = the "kicking" power. All femoral.'},
+    {m:'Sartorius', n:'femoral', a:'Flex + abduct + laterally rotate hip; flex + medially rotate knee', h:'"Tailor\'s muscle" — crosses leg into the cross-legged sitting position. Longest muscle in the body.'},
+    {m:'Iliacus', n:'femoral', a:'Main flexor of the hip', h:'Half of iliopsoas. Iliacus = femoral N (psoas = lumbar nerves).'},
+    {m:'Psoas major', n:'lumbar', a:'Main flexor of the hip', h:'Supplied DIRECTLY by lumbar nerves (L1–3), not the femoral trunk.'}
+  ]},
+  {comp:'Thigh — Medial (adductors)', nerveTag:'Obturator', muscles:[
+    {m:'Adductor longus', n:'obturator', a:'Adduct the hip', h:'Obturator nerve = the "adductor / horse-rider squeeze" nerve.'},
+    {m:'Adductor brevis', n:'obturator', a:'Adduct the hip', h:'Obturator. Brevis is short & deep to longus.'},
+    {m:'Adductor magnus', n:'obturator', a:'Adduct (pubic part) + EXTEND hip (ischial part)', h:'⚠️ Double nerve: pubic part = obturator, ischial part = SCIATIC. The "hamstring-adductor hybrid".'},
+    {m:'Gracilis', n:'obturator', a:'Adduct hip; flex + medially rotate knee', h:'The only adductor crossing the knee — thin & graceful (gracilis). Obturator.'},
+    {m:'Pectineus', n:'femoral', a:'Adduct + flex hip', h:'⚠️ Usually FEMORAL (sometimes obturator too). The bridge between flexors and adductors.'},
+    {m:'Obturator externus', n:'obturator', a:'Laterally rotate hip', h:'Obturator nerve (posterior division). Wraps the outside of the obturator membrane.'}
+  ]},
+  {comp:'Thigh — Posterior (hamstrings)', nerveTag:'Sciatic', muscles:[
+    {m:'Biceps femoris', n:'sciatic', a:'Flex knee + extend hip; locks/laterally rotates the flexed knee', h:'⚠️ Long head = sciatic (tibial part); SHORT head = COMMON PERONEAL part. Lateral hamstring.'},
+    {m:'Semitendinosus', n:'sciatic', a:'Flex + medially rotate knee; extend hip', h:'Tendinosus = long ropey TENDON. Medial hamstring. Sciatic (tibial part).'},
+    {m:'Semimembranosus', n:'sciatic', a:'Flex + medially rotate knee; extend hip', h:'Membranosus = flat MEMBRANE. Medial hamstring. Sciatic (tibial part).'}
+  ]},
+  {comp:'Gluteal region', nerveTag:'Gluteal Ns', muscles:[
+    {m:'Gluteus maximus', n:'infglut', a:'MAIN extensor of hip (climbing stairs, rising from chair); powerful lateral rotator', h:'⭐ INFERIOR gluteal N. Big & superficial. Lesion = can\'t climb stairs / rise from a chair.'},
+    {m:'Gluteus medius', n:'supglut', a:'Abduct + medially rotate hip; STABILISES pelvis when walking', h:'⭐ SUPERIOR gluteal N. Keeps the pelvis level — lose it → Trendelenburg sign.'},
+    {m:'Gluteus minimus', n:'supglut', a:'Abduct + medially rotate hip; stabilise pelvis', h:'Superior gluteal N. Little brother of medius, same job.'},
+    {m:'Tensor fasciae latae', n:'supglut', a:'Abduct + medially rotate hip; tightens IT tract → helps extend knee', h:'Superior gluteal N. Tenses the iliotibial tract on the side of the thigh.'},
+    {m:'Piriformis', n:'sacral', a:'Laterally rotate hip', h:'The "key" landmark of the gluteal region — sciatic nerve exits below it.'},
+    {m:'Quadratus femoris / gemelli / obturator internus', n:'sacral', a:'Laterally rotate the hip', h:'Short lateral rotators — "deep 6". Nerve to obturator internus / nerve to quadratus femoris (sacral plexus).'}
+  ]},
+  {comp:'Leg — Anterior (extensors)', nerveTag:'Deep peroneal', muscles:[
+    {m:'Tibialis anterior', n:'dperoneal', a:'DORSIFLEX + INVERT foot', h:'Lose deep peroneal → can\'t dorsiflex → FOOT DROP. The "lift your toes to walk uphill" muscle.'},
+    {m:'Extensor digitorum longus', n:'dperoneal', a:'Extend lateral 4 toes + dorsiflex', h:'Deep peroneal. Lifts the little toes.'},
+    {m:'Extensor hallucis longus', n:'dperoneal', a:'Extend big toe + dorsiflex', h:'Hallux = big toe. Deep peroneal.'},
+    {m:'Peroneus tertius', n:'dperoneal', a:'Dorsiflex + evert foot', h:'The "odd peroneal" — it\'s in the anterior compartment & is DEEP peroneal (the other peronei are superficial).'}
+  ]},
+  {comp:'Leg — Lateral (everters)', nerveTag:'Superficial peroneal', muscles:[
+    {m:'Peroneus longus', n:'speroneal', a:'EVERT foot + plantarflex; supports the arches', h:'Superficial peroneal. Wraps under the foot — "everts + holds the arch up".'},
+    {m:'Peroneus brevis', n:'speroneal', a:'Evert the foot', h:'Superficial peroneal. The everters live on the LATERAL side = "turn the sole outward".'}
+  ]},
+  {comp:'Leg — Posterior (flexors / calf)', nerveTag:'Tibial', muscles:[
+    {m:'Gastrocnemius', n:'tibial', a:'Plantarflex ankle + flex knee', h:'The "tip-toe / press the gas pedal" muscle. Crosses the knee too. Tibial N.'},
+    {m:'Soleus', n:'tibial', a:'Plantarflex ankle (the calf "pump" for venous return)', h:'Flat fish-shaped (sole-us). The standing/posture plantarflexor. Tibial N.'},
+    {m:'Plantaris', n:'tibial', a:'Weakly assists plantarflexion + knee flexion', h:'Long thin vestigial tendon — "freshman\'s nerve / the absent one". Tibial N.'},
+    {m:'Popliteus', n:'tibial', a:'UNLOCKS the knee (medially rotates tibia to start flexion)', h:'The "key that unlocks" the fully extended knee. Tibial N.'},
+    {m:'Flexor digitorum longus', n:'tibial', a:'Flex lateral 4 toes; supports arch', h:'Tibial N. Curls the little toes (grip the sand).'},
+    {m:'Flexor hallucis longus', n:'tibial', a:'Flex big toe; plantarflex + invert', h:'Tibial N. Push-off power for the big toe.'},
+    {m:'Tibialis posterior', n:'tibial', a:'PLANTARFLEX + INVERT foot; main arch support', h:'Tibial N. Deepest — "invert + hold the arch". Mirror of tibialis anterior (which is dorsiflex+invert).'}
+  ]},
+  {comp:'Sole of the foot', nerveTag:'Plantar Ns', muscles:[
+    {m:'All sole muscles', n:'plantar', a:'Move the toes / support arches', h:'⭐ Rule: everything in the sole = LATERAL plantar N, EXCEPT the medial 4 (Abductor hallucis, Flexor digitorum brevis, Flexor hallucis brevis, 1st lumbrical = MEDIAL plantar N). Mnemonic: "AB + 3F" on medial plantar.'},
+    {m:'Dorsal interossei (foot)', n:'plantar', a:'ABDUCT toes from the 2nd toe line', h:'DAB — Dorsals ABduct (lateral plantar N).'},
+    {m:'Plantar interossei (foot)', n:'plantar', a:'ADDUCT toes toward the 2nd toe line', h:'PAD — Plantars ADduct (lateral plantar N).'}
+  ]}
+];
+
+/* =========================================================================
+   UPPER LIMB NERVES  — course / supply / branches / injury
+   ========================================================================= */
+const UPNERVES = [
+  {n:'longthoracic', name:'Long thoracic N (C5,6,7)',
+   course:'Descends on the surface of serratus anterior, on the medial wall of the axilla.',
+   supply:'Serratus anterior.',
+   injury:'⚠️ Cut during BREAST surgery / mastectomy → <span class="deformity">WINGING of the scapula</span> (medial border lifts off, worst when pushing against a wall). Mnemonic: "C5,6,7 raise your arms to heaven."'},
+  {n:'dorsalscap', name:'Dorsal scapular N (C5)',
+   course:'Pierces scalenus medius, runs deep to levator scapulae & rhomboids.',
+   supply:'Rhomboid major & minor, levator scapulae.',
+   injury:'Weak scapular retraction; scapula drifts laterally.'},
+  {n:'suprascap', name:'Suprascapular N (C5,6)',
+   course:'Through the suprascapular notch under the superior transverse scapular ligament.',
+   supply:'Supraspinatus + Infraspinatus.',
+   injury:'Weak initiation of abduction (0–15°) & weak lateral rotation.'},
+  {n:'musc', name:'Musculocutaneous N (C5,6,7) — lateral cord',
+   course:'PIERCES coracobrachialis → runs between biceps & brachialis → continues as the <b>lateral cutaneous nerve of the forearm</b>.',
+   supply:'Biceps, brachialis (medial ½), coracobrachialis. Skin: lateral forearm.',
+   injury:'Weak elbow flexion & supination + sensory loss over lateral forearm.'},
+  {n:'axillary', name:'Axillary N (C5,6)',
+   course:'Passes backward through the <b>quadrangular space</b> with the posterior circumflex humeral artery; wraps the surgical neck of humerus.',
+   supply:'Deltoid + teres minor. Skin: upper lateral arm ("regimental badge").',
+   injury:'⚠️ Surgical neck fracture / shoulder dislocation → <span class="deformity">FLAT SHOULDER</span> (deltoid atrophy), loss of abduction 15–90°, badge-area sensory loss.'},
+  {n:'radial', name:'Radial N (C5–T1) — posterior cord',
+   course:'Through the lower triangular space → <b>spiral groove</b> with profunda brachii artery → pierces lateral intermuscular septum → ends at the lateral epicondyle as <b>superficial (sensory)</b> + <b>deep (PIN, motor)</b> branches. PIN pierces supinator.',
+   supply:'Triceps, anconeus, brachioradialis, ECRL, brachialis (lat ½); via PIN → all other posterior forearm extensors. Skin: posterior arm/forearm + lateral dorsum of hand.',
+   injury:'⚠️ <b>Axilla</b> (crutch): elbow drop + <span class="deformity">WRIST DROP</span> + finger drop. <b>Spiral groove</b> (mid-shaft fracture): wrist drop, triceps spared. <b>PIN</b>: finger drop, NO sensory loss. <b>Superficial radial</b>: sensory loss in the 1st–2nd metacarpal cleft only.'},
+  {n:'median', name:'Median N (C5–T1) — lateral & medial cords',
+   course:'Crosses the brachial artery lateral→medial in the arm → enters forearm between the 2 heads of pronator teres → runs between FDS & FDP → becomes superficial ~2 inches above wrist → passes through the <b>carpal tunnel</b> deep to flexor retinaculum. Gives <b>AIN</b> in the forearm.',
+   supply:'All anterior forearm flexors EXCEPT FCU + medial ½ FDP. AIN → FPL, FDP (lat ½), pronator quadratus. Hand: thenar muscles + lateral 2 lumbricals. Skin: lateral 3½ fingers (palmar) + lateral 2/3 palm.',
+   injury:'⚠️ <b>Carpal tunnel / wrist</b>: thenar wasting, loss of opposition → <span class="deformity">APE HAND</span>; sensory loss lateral 3½ fingers. <b>At elbow</b>: + loss of pronation, weak wrist flexion, loss of flexion of index/middle + thumb ("hand of benediction" when trying to make a fist).'},
+  {n:'ulnar', name:'Ulnar N (C8, T1) — medial cord',
+   course:'Passes BEHIND the medial epicondyle ("funny bone") → enters forearm between the 2 heads of FCU → descends between FCU & FDP → enters the palm <b>superficial</b> to the flexor retinaculum (Guyon\'s canal).',
+   supply:'FCU + medial ½ FDP; in hand: ALL muscles EXCEPT thenar + lateral 2 lumbricals (i.e. hypothenar, medial 2 lumbricals, all interossei, adductor pollicis, palmaris brevis). Skin: medial 1½ fingers + medial palm.',
+   injury:'⚠️ <span class="deformity">CLAW HAND</span> (worst in ring + little fingers), loss of thumb adduction (Froment\'s sign), hypothenar wasting, sensory loss medial 1½ fingers. <b>Ulnar paradox</b>: a LESION AT THE WRIST gives a WORSE claw than at the elbow (because at the elbow FDP is also paralysed, so the fingers can\'t curl as hard).'}
+];
+
+/* =========================================================================
+   LOWER LIMB NERVES
+   ========================================================================= */
+const LOWNERVES = [
+  {n:'femoral', name:'Femoral N (L2,3,4 — dorsal divisions)',
+   course:'Enters the thigh BEHIND the inguinal ligament, OUTSIDE the femoral sheath (lateral to the artery). Ends ~1 inch below the ligament by splitting into muscular + cutaneous branches.',
+   supply:'Iliacus, Quadriceps, Sartorius, Articularis genu, Pectineus. Skin: medial & intermediate cutaneous Ns of thigh + <b>saphenous N</b> (medial leg → medial foot to big toe). Mnemonic: <b>"I QSAP"</b>.',
+   injury:'Loss of knee extension (can\'t kick / weak stairs), weak hip flexion, lost knee jerk, sensory loss anteromedial thigh + medial leg.'},
+  {n:'obturator', name:'Obturator N (L2,3,4 — ventral divisions)',
+   course:'Through the obturator canal → splits into ANTERIOR (in front of adductor brevis) + POSTERIOR (behind adductor brevis) divisions.',
+   supply:'Adductor longus, brevis, gracilis, adductor magnus (pubic part), obturator externus. Skin: middle of the medial thigh.',
+   injury:'Weak hip adduction (legs swing apart); sensory loss medial thigh.'},
+  {n:'sciatic', name:'Sciatic N (L4,5 S1,2,3) — largest nerve in the body',
+   course:'Leaves the pelvis via the greater sciatic foramen BELOW piriformis → descends midway between greater trochanter & ischial tuberosity → splits (usually mid-thigh) into <b>Tibial</b> + <b>Common peroneal</b> nerves.',
+   supply:'Hamstrings (biceps femoris, semitendinosus, semimembranosus) + ischial part of adductor magnus. Short head of biceps = common peroneal part; the rest = tibial part.',
+   injury:'⚠️ Wrong IM gluteal injection → use the <b>UPPER-OUTER quadrant</b> to avoid it. Lesion → <span class="deformity">FOOT DROP</span> + loss of all sensation below the knee EXCEPT the saphenous (medial) strip.'},
+  {n:'cperoneal', name:'Common peroneal N (lateral popliteal)',
+   course:'Winds around the <b>NECK OF THE FIBULA</b> (very superficial here) → divides into superficial + deep peroneal nerves.',
+   supply:'Via its branches: lateral + anterior leg compartments. (Itself gives lateral cutaneous N of calf + sural communicating.)',
+   injury:'⚠️ Most commonly injured nerve in the lower limb. Fractured neck of fibula → <span class="deformity">FOOT DROP</span> (loss of dorsiflexion + eversion) → high-stepping gait.'},
+  {n:'dperoneal', name:'Deep peroneal N',
+   course:'Descends in the anterior compartment with the anterior tibial vessels → crosses the ankle (under the extensor retinaculum) → divides at the ankle.',
+   supply:'Tibialis anterior, EHL, EDL, peroneus tertius, extensor digitorum brevis. Skin: the cleft between the big & 2nd toes only.',
+   injury:'Foot drop (anterior compartment) + tiny sensory loss in 1st web space.'},
+  {n:'speroneal', name:'Superficial peroneal N',
+   course:'Descends in the lateral compartment → pierces the deep fascia in the lower 1/3 of the leg → becomes cutaneous.',
+   supply:'Peroneus longus + brevis. Skin: lower lateral leg + most of the dorsum of the foot.',
+   injury:'Loss of eversion (foot inverts) + sensory loss over dorsum of foot.'},
+  {n:'tibial', name:'Tibial N (medial popliteal)',
+   course:'Enters the back of the leg BETWEEN the two heads of gastrocnemius → descends deep to soleus → passes behind the medial malleolus (tarsal tunnel, under flexor retinaculum) → splits into <b>medial + lateral plantar Ns</b>.',
+   supply:'All posterior leg (calf) muscles + (via plantar nerves) all sole muscles. Skin (via sural N): lateral foot + little toe; heel via calcaneal branch.',
+   injury:'Loss of plantarflexion + toe flexion (can\'t stand on tip-toe), loss of inversion, "calcaneovalgus" foot, sensory loss on the sole.'},
+  {n:'supglut', name:'Superior gluteal N (L4,5 S1)',
+   course:'Leaves the pelvis ABOVE piriformis through the greater sciatic foramen.',
+   supply:'Gluteus medius, gluteus minimus, tensor fasciae latae.',
+   injury:'⚠️ <span class="deformity">TRENDELENBURG sign</span>: when standing on the affected leg, the pelvis DROPS on the opposite (healthy) side. Unilateral → lurching gait; bilateral → waddling gait.'},
+  {n:'infglut', name:'Inferior gluteal N (L5 S1,2)',
+   course:'Leaves the pelvis BELOW piriformis.',
+   supply:'Gluteus maximus.',
+   injury:'Difficulty rising from a chair, climbing stairs, and stepping up onto a bus (loss of powerful hip extension).'}
+];
+
+/* =========================================================================
+   MNEMONICS
+   ========================================================================= */
+const MNEMONICS = [
+  {t:'DR. CUMA — the 3 classic nerve-injury deformities', key:'DR · CU · MA',
+   rows:[['DR','Wrist DROP → RADIAL nerve'],['CU','CLAW hand → ULNAR nerve'],['MA','Ape hand → MEDIAN nerve'],
+   ['',  'Read it as: "Drop = Radial, Claw = Ulnar, Ape (Median) = MA." Three signs, three nerves, done.']]},
+  {t:'SITS — the 4 rotator cuff muscles', key:'S·I·T·S',
+   rows:[['S','Supraspinatus (abduction 0–15°)'],['I','Infraspinatus (lateral rotation)'],['T','Teres minor (lateral rotation)'],['S','Subscapularis (medial rotation)']]},
+  {t:'Tom Has Very Nice Dog And Pig — ankle EXTENSOR retinaculum', key:'T·H·V·N·D·(A)·P (medial → lateral)',
+   rows:[['T','Tibialis anterior'],['H','extensor Hallucis longus'],['V','anterior tibial Vessels'],['N','deep peroneal Nerve'],['D','extensor Digitorum longus'],['P','Peroneus tertius']]},
+  {t:'Tom, Dick, And Very Nervous Harry — tarsal tunnel (ankle FLEXOR retinaculum)', key:'T·D·(A)·V·N·H (medial → lateral)',
+   rows:[['T','Tibialis posterior'],['D','flexor Digitorum longus'],['V','posterior tibial Vessels (Artery + Vein)'],['N','tibial Nerve'],['H','flexor Hallucis longus']]},
+  {t:'DAB & PAD — the interossei (hand AND foot)', key:'DAB · PAD',
+   rows:[['DAB','Dorsal interossei ABduct (spread fingers/toes apart)'],['PAD','Palmar/Plantar interossei ADduct (pull together)'],['',' Both groups = ULNAR (hand) / lateral plantar (foot).']]},
+  {t:'I QSAP — what the FEMORAL nerve supplies', key:'I·Q·S·A·P',
+   rows:[['I','Iliacus'],['Q','Quadriceps femoris'],['S','Sartorius'],['A','Articularis genu'],['P','Pectineus']]},
+  {t:'AB + 3F — the MEDIAL plantar nerve muscles', key:'AB + 3F',
+   rows:[['AB','ABductor hallucis'],['F','Flexor digitorum brevis'],['F','Flexor hallucis brevis'],['F','First lumbrical'],['',' Everything ELSE in the sole = LATERAL plantar nerve.']]},
+  {t:'Erb vs Klumpke — brachial plexus injuries', key:'Upper trunk vs Lower trunk',
+   rows:[['ERB','Upper trunk (C5,6) — birth head-traction → <b>Waiter\'s / Policeman\'s tip</b>: arm adducted, elbow extended, forearm pronated, wrist flexed.'],
+   ['KLUMPKE','Lower trunk (C8,T1) — arm yanked up in a fall → <b>Complete claw hand</b> (all small hand muscles paralysed).']]},
+  {t:'Muscles with DOUBLE nerve supply (examiners love these)', key:'Know all 9',
+   rows:[['UL','Pectoralis major (medial + lateral pectoral)'],['UL','Subscapularis (upper + lower subscapular)'],['UL','Trapezius (spinal accessory + C3,4)'],['UL','Levator scapulae (dorsal scapular + C3,4)'],['UL','Brachialis (musculocutaneous + radial)'],['UL','FDP (AIN/median + ulnar)'],['LL','Adductor magnus (obturator + sciatic)'],['LL','Pectineus (femoral ± obturator)'],['LL','Biceps femoris (tibial + common peroneal)']]}
+];
+
+/* =========================================================================
+   CLINICAL CORRELATES (flashcard style)
+   ========================================================================= */
+const CLINICAL = [
+  {q:'WINGING of the scapula', a:'<b>Nerve:</b> Long thoracic N (C5,6,7). <b>Muscle:</b> serratus anterior. <b>Cause:</b> breast/axillary surgery. The medial border of the scapula lifts off the chest — obvious when the patient pushes against a wall.'},
+  {q:'FLAT SHOULDER (lost shoulder contour)', a:'<b>Nerve:</b> Axillary N. <b>Muscle:</b> deltoid (atrophy). <b>Cause:</b> surgical neck of humerus fracture or shoulder dislocation. Also: loss of abduction 15–90° + "regimental badge" sensory loss.'},
+  {q:'WRIST DROP', a:'<b>Nerve:</b> Radial N. Can\'t extend the wrist/fingers (extensors paralysed). Classic in spiral-groove (mid-shaft humerus) fracture or "Saturday-night palsy" (crutch/armchair pressure).'},
+  {q:'APE HAND (thenar flattening, thumb can\'t oppose)', a:'<b>Nerve:</b> Median N (carpal tunnel / at wrist). Thenar muscles waste, thumb falls into the plane of the palm, opposition lost. Sensory loss = lateral 3½ fingers.'},
+  {q:'CLAW HAND', a:'<b>Nerve:</b> Ulnar N. Hyperextended MCPs + flexed IPs, worst in ring & little fingers. <b>Ulnar paradox:</b> a WRIST lesion claws MORE than an elbow lesion.'},
+  {q:'Hand of BENEDICTION (when making a fist)', a:'<b>Nerve:</b> Median N at the elbow. Index & middle fingers can\'t flex → they stay straight while the others curl ("blessing" hand). Different from ape hand (which is about the thumb at rest).'},
+  {q:'FROMENT\'S sign (thumb flexes when gripping paper)', a:'<b>Nerve:</b> Ulnar N. Adductor pollicis is paralysed, so the patient substitutes FPL (median) to hold paper → thumb IP joint flexes.'},
+  {q:'WAITER\'S / POLICEMAN\'S TIP position', a:'<b>Erb\'s palsy</b> — upper trunk (C5,6). Arm adducted, elbow extended, forearm pronated, wrist flexed (asking for a tip). Cause: excess head-traction at birth.'},
+  {q:'COMPLETE CLAW HAND from birth/fall', a:'<b>Klumpke\'s palsy</b> — lower trunk (C8,T1). All intrinsic hand muscles paralysed. Cause: limb yanked upward (fall, difficult delivery).'},
+  {q:'TRENDELENBURG sign (pelvis drops on walking)', a:'<b>Nerve:</b> Superior gluteal N. <b>Muscles:</b> gluteus medius/minimus. Standing on the bad leg → pelvis drops on the GOOD (opposite) side. Unilateral = lurching gait; bilateral = waddling gait.'},
+  {q:'Can\'t rise from a chair / climb stairs', a:'<b>Nerve:</b> Inferior gluteal N. <b>Muscle:</b> gluteus maximus (main hip extensor). Early sign = difficulty getting out of a low chair.'},
+  {q:'FOOT DROP + high-stepping gait', a:'<b>Nerve:</b> Common peroneal N (most commonly injured LL nerve) — wraps the superficial neck of the fibula. Loss of dorsiflexion + eversion → toes drag → patient lifts knee high to clear the ground.'},
+  {q:'SCIATICA (pain down the back of the thigh/leg)', a:'<b>Cause:</b> prolapsed intervertebral disc pressing on sacral nerve roots, or inflammation of the sciatic nerve. A full sciatic lesion → foot drop + sensory loss below knee (except saphenous strip).'},
+  {q:'Safe site for a gluteal IM injection?', a:'<b>UPPER-OUTER quadrant</b> of the buttock — keeps the needle away from the sciatic nerve (which exits below piriformis, more medial/inferior).'}
+];
+
+/* =========================================================================
+   RENDER ENGINE
+   ========================================================================= */
+const TABS = [
+  ['v-home','🏠 Home'],['v-mnem','🧠 Mnemonics'],['v-clinical','🚑 Clinical Signs'],
+  ['v-um','🦾 Upper Muscles'],['v-un','⚡ Upper Nerves'],
+  ['v-lm','🦵 Lower Muscles'],['v-ln','⚡ Lower Nerves'],['v-quiz','🎯 Quiz']
+];
+const nav=document.getElementById('nav');
+TABS.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.textContent=t[1]; b.dataset.view=t[0]; if(i===0)b.classList.add('active');
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); document.getElementById(t[0]).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  nav.appendChild(b);
+});
+
+/* legend builder */
+function buildLegend(id,keys){
+  const el=document.getElementById(id);
+  keys.forEach(k=>el.insertAdjacentHTML('beforeend',chip(k)));
+}
+buildLegend('legend-upper',['musc','radial','median','ulnar','axillary','suprascap','longthoracic','dorsalscap','subscap','thoracodorsal','pectoral','accessory']);
+buildLegend('legend-lower',['femoral','obturator','sciatic','tibial','cperoneal','dperoneal','speroneal','supglut','infglut','plantar']);
+
+/* muscle accordions */
+function renderMuscles(data,containerId){
+  const c=document.getElementById(containerId);
+  data.forEach((grp,gi)=>{
+    const acc=document.createElement('div'); acc.className='accordion';
+    const head=document.createElement('div'); head.className='acc-head'+(gi===0?' open':'');
+    head.innerHTML=`<span>${grp.comp}</span><span class="nervetag" style="background:${grpColor(grp)}">${grp.nerveTag}</span><span class="chev">▶</span>`;
+    const body=document.createElement('div'); body.className='acc-body'+(gi===0?' open':'');
+    grp.muscles.forEach(mu=>{
+      const n=NERVE[mu.n]||NERVE.other;
+      const card=document.createElement('div'); card.className='card'; card.style.borderLeftColor=n.c;
+      card.innerHTML=`<div class="name">${mu.m}</div>
+        <div class="hint">👆 Tap — what's the nerve &amp; action?</div>
+        <div class="reveal">
+          <div class="row"><span class="lbl">Nerve</span><span class="val">${chip(mu.n)}</span></div>
+          <div class="row"><span class="lbl">Action</span><span class="val">${mu.a}</span></div>
+          <div class="hook">🧠 <b>Memory hook:</b> ${mu.h}</div>
+        </div>`;
+      card.onclick=()=>card.classList.toggle('open');
+      body.appendChild(card);
+    });
+    head.onclick=()=>{head.classList.toggle('open');body.classList.toggle('open');};
+    acc.appendChild(head); acc.appendChild(body); c.appendChild(acc);
+  });
+}
+function grpColor(grp){
+  // colour the tag by the dominant nerve of the group
+  const map={'Musculocutaneous':'musc','Radial':'radial','Median (mostly)':'median','Radial / PIN':'radial',
+    'Ulnar (mostly)':'ulnar','Pectoral':'pectoral','Femoral':'femoral','Obturator':'obturator','Sciatic':'sciatic',
+    'Deep peroneal':'dperoneal','Superficial peroneal':'speroneal','Tibial':'tibial'};
+  const k=map[grp.nerveTag]; return k?(NERVE[k].c):'#5a6b7c';
+}
+renderMuscles(UPPER,'umList');
+renderMuscles(LOWER,'lmList');
+
+/* nerve cards */
+function renderNerves(data,containerId){
+  const c=document.getElementById(containerId);
+  data.forEach(nv=>{
+    const n=NERVE[nv.n]||NERVE.other;
+    const card=document.createElement('div'); card.className='card'; card.style.borderLeftColor=n.c;
+    card.innerHTML=`<div class="name"><span class="chip" style="background:${n.c}">&nbsp;</span>${nv.name}</div>
+      <div class="hint">👆 Tap — course, supply, branches &amp; injury</div>
+      <div class="reveal">
+        <div class="row"><span class="lbl">Course</span><span class="val">${nv.course}</span></div>
+        <div class="row"><span class="lbl">Supplies</span><span class="val">${nv.supply}</span></div>
+        <div class="row"><span class="lbl">Injury</span><span class="val">${nv.injury}</span></div>
+      </div>`;
+    card.onclick=()=>card.classList.toggle('open');
+    c.appendChild(card);
+  });
+}
+renderNerves(UPNERVES,'unList');
+renderNerves(LOWNERVES,'lnList');
+
+/* mnemonics */
+const mnemList=document.getElementById('mnemList');
+MNEMONICS.forEach(mn=>{
+  const div=document.createElement('div'); div.className='mnem';
+  let rows=mn.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  div.innerHTML=`<h3>${mn.t}</h3><div class="key">${mn.key}</div><table>${rows}</table>`;
+  mnemList.appendChild(div);
+});
+
+/* clinical */
+const clinList=document.getElementById('clinList');
+CLINICAL.forEach(cl=>{
+  const div=document.createElement('div'); div.className='clinbox';
+  div.innerHTML=`<div class="q"><span class="icon">🩺</span><span>${cl.q}</span></div>
+    <div class="tap">👆 Tap — which nerve? why?</div>
+    <div class="a">${cl.a}</div>`;
+  div.onclick=()=>div.classList.toggle('open');
+  clinList.appendChild(div);
+});
+/* expand-all toggle */
+document.querySelectorAll('.expand-all').forEach(btn=>{
+  btn.onclick=()=>{
+    const boxes=document.querySelectorAll('#'+btn.dataset.target+' .clinbox');
+    const anyClosed=[...boxes].some(b=>!b.classList.contains('open'));
+    boxes.forEach(b=>b.classList.toggle('open',anyClosed));
+  };
+});
+
+/* =========================================================================
+   QUIZ ENGINE
+   ========================================================================= */
+function flatten(data,region){
+  const out=[];
+  data.forEach(g=>g.muscles.forEach(m=>out.push({m:m.m,comp:g.comp,n:m.n,a:m.a,h:m.h,region})));
+  return out;
+}
+const QALL=[...flatten(UPPER,'upper'),...flatten(LOWER,'lower')];
+let qPool=QALL.slice(), qIdx=-1, qSet='all', score={right:0,total:0};
+
+const qcard=document.getElementById('qcard');
+const qMuscle=document.getElementById('qMuscle'), qCompart=document.getElementById('qCompart');
+const qAns=document.getElementById('qAns'), qScore=document.getElementById('qScore'), qBtns=document.getElementById('qBtns');
+
+document.querySelectorAll('#qfilter button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#qfilter button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); qSet=b.dataset.set;
+    qPool=qSet==='all'?QALL.slice():QALL.filter(x=>x.region===qSet);
+    score={right:0,total:0}; nextQ();
+  };
+});
+
+function shuffleNext(){
+  if(qPool.length===0){qPool=qSet==='all'?QALL.slice():QALL.filter(x=>x.region===qSet);}
+  return Math.floor(Math.random()*qPool.length);
+}
+function nextQ(){
+  qcard.classList.remove('show');
+  const i=shuffleNext(); const item=qPool[i];
+  qPool.splice(i,1);
+  qcard._item=item;
+  qMuscle.textContent=item.m;
+  qCompart.textContent=item.comp;
+  qAns.innerHTML=`<div class="row"><span class="lbl">Nerve</span><span class="val">${chip(item.n)}</span></div>
+    <div class="row"><span class="lbl">Action</span><span class="val">${item.a}</span></div>
+    <div class="hook">🧠 ${item.h}</div>`;
+  qBtns.innerHTML=`<button class="btn primary" id="qFlip">Flip / Reveal 🔄</button>`;
+  document.getElementById('qFlip').onclick=flip;
+  qScore.textContent=`Score: ${score.right}/${score.total} ${score.total?('· '+Math.round(score.right/score.total*100)+'%'):''}`;
+}
+function flip(){
+  qcard.classList.add('show');
+  qBtns.innerHTML=`<button class="btn bad" id="qMiss">Missed it ✗</button><button class="btn good" id="qGot">Got it ✓</button>`;
+  document.getElementById('qGot').onclick=()=>{score.right++;score.total++;nextQ();};
+  document.getElementById('qMiss').onclick=()=>{score.total++;nextQ();};
+}
+document.getElementById('qStart').onclick=nextQ;
+</script>
+</body>
+</html>
